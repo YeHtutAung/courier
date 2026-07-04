@@ -1,0 +1,732 @@
+<!DOCTYPE html>
+<html>
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet data-dc-atomics>
+<meta name="design_doc_mode" content="canvas">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Patrick+Hand&family=Architects+Daughter&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+body{margin:0;background:#f0eee9;font-family:'Patrick Hand',cursive}
+.dv-turn{padding:40px 44px 60px;border-bottom:1px solid rgba(0,0,0,.08);scroll-margin-top:16px}
+.dv-thd{display:flex;align-items:baseline;gap:10px;margin:0 0 24px}
+.dv-tid{font:600 10px ui-monospace,Menlo,monospace;padding:3px 7px;background:#1a1a1a;color:#fff;border-radius:4px;text-decoration:none}
+.dv-tname{font:600 15px/1.2 'Patrick Hand',cursive;color:#1a1a1a}
+.dv-opts{display:flex;flex-wrap:wrap;gap:40px;align-items:flex-start}
+.dv-opt{flex:none;display:flex;flex-direction:column;gap:12px;scroll-margin-top:16px}
+.dv-oid{font:600 11px ui-monospace,Menlo,monospace;padding:3px 8px;background:rgba(0,0,0,.08);color:#1a1a1a;border-radius:5px;text-decoration:none}
+.dv-olabel{display:flex;align-items:baseline;gap:8px;font:16px/1.3 'Patrick Hand',cursive;color:rgba(0,0,0,.65)}
+.dv-card{max-width:100%;background:transparent;overflow:visible}
+.dv-opt:target .dv-oid{background:#3a8f52;color:#fff}
+.dv-next{margin:26px 0 0;font:15px/1.6 'Patrick Hand',cursive;color:rgba(0,0,0,.55)}
+.screens-row{display:flex;gap:28px;align-items:flex-start;flex-wrap:nowrap}
+.screen-col{display:flex;flex-direction:column;align-items:center;gap:10px}
+.screen-label{font:600 13px 'Patrick Hand',cursive;color:#555;letter-spacing:.3px}
+.phone{width:335px;border:3px solid #1a1a1a;border-radius:30px;background:#fff;box-shadow:5px 5px 0 rgba(0,0,0,.12);overflow:hidden;flex:none}
+.phone-inner{height:720px;overflow-y:auto;display:flex;flex-direction:column;position:relative}
+.stripe{background:repeating-linear-gradient(45deg,#e2e2e2,#e2e2e2 7px,#efefef 7px,#efefef 14px);display:flex;align-items:center;justify-content:center;color:#888;font:12px ui-monospace,monospace;text-align:center;flex:none}
+.hairline{border:none;border-top:2px dashed #1a1a1a;opacity:.25;margin:0}
+.btn-solid{background:#3a8f52;color:#fff;border:2px solid #1a1a1a;border-radius:10px;font:600 15px 'Patrick Hand',cursive;text-align:center}
+.btn-outline{background:#fff;color:#1a1a1a;border:2px solid #1a1a1a;border-radius:8px;font:14px 'Patrick Hand',cursive;text-align:center}
+.pill{border:2px solid #1a1a1a;border-radius:999px;font:13px 'Patrick Hand',cursive;text-align:center;white-space:nowrap}
+.tag-green{color:#3a8f52;font-weight:600}
+.hf{font-family:'Inter',Helvetica,Arial,sans-serif}
+.hf-phone{width:335px;border:1px solid #e4e4e0;border-radius:40px;background:#0f0f0f;box-shadow:0 12px 28px rgba(0,0,0,.12);overflow:hidden;flex:none;padding:10px}
+.hf-inner{height:718px;overflow-y:auto;display:flex;flex-direction:column;position:relative;background:#fff;border-radius:30px}
+.hf-stripe{background:repeating-linear-gradient(45deg,#eef0ee,#eef0ee 7px,#f7f8f6 7px,#f7f8f6 14px);display:flex;align-items:center;justify-content:center;color:#9a9a95;font:11px ui-monospace,monospace;text-align:center;flex:none}
+.hf-btn{background:#1e7a3d;color:#fff;border:none;border-radius:14px;font:600 15px 'Inter',sans-serif;text-align:center}
+.hf-btn-outline{background:#fff;color:#1a1a1a;border:1.5px solid #e4e4e0;border-radius:12px;font:500 13px 'Inter',sans-serif;text-align:center}
+.hf-pill{border-radius:999px;font:500 13px 'Inter',sans-serif;text-align:center;white-space:nowrap}
+.hf-card{border:1px solid #eee;border-radius:16px;box-shadow:0 1px 3px rgba(0,0,0,.04)}
+.hf-hr{border:none;border-top:1px solid #eee;margin:0}
+</style>
+</helmet>
+
+<section class="dv-turn" id="t2">
+  <div class="dv-thd"><a class="dv-tid" href="#t2">2</a><span class="dv-tname hf">Polished direction &mdash; clean minimal, based on <a class="dv-oid" href="#1a">1a</a> + <a class="dv-oid" href="#1b">1b</a></span></div>
+  <div class="dv-opts">
+    <div class="dv-opt" id="2a">
+      <div class="dv-olabel hf"><a class="dv-oid" href="#2a">2a</a>Clean minimal &middot; white, green accent, Inter</div>
+      <div class="dv-card">
+        <div class="screens-row">
+
+          <div class="screen-col">
+            <div class="screen-label hf">1. Home</div>
+            <div class="hf-phone"><div class="hf-inner hf">
+              <div style="padding:18px 18px 10px;display:flex;justify-content:space-between;align-items:flex-start;flex:none">
+                <div>
+                  <div style="font:500 11px 'Inter',sans-serif;color:#9a9a95;letter-spacing:.04em;text-transform:uppercase">Deliver to</div>
+                  <div style="font:600 16px 'Inter',sans-serif;display:flex;align-items:center;gap:6px;margin-top:2px">124 Maple St. <span style="color:#1e7a3d;font:500 13px 'Inter',sans-serif">Change</span></div>
+                </div>
+                <div style="width:38px;height:38px;border-radius:12px;background:#f7f7f5;display:flex;align-items:center;justify-content:center;font:15px sans-serif;flex:none">&#128276;</div>
+              </div>
+              <div style="margin:8px 18px 16px;border-radius:14px;padding:12px 14px;color:#9a9a95;font:14px 'Inter',sans-serif;background:#f7f7f5;flex:none">Search stores or products</div>
+              <div style="display:flex;gap:16px;padding:0 18px 18px;overflow-x:auto;flex:none">
+                <div style="display:flex;flex-direction:column;align-items:center;gap:6px;flex:none;width:58px"><div class="hf-stripe" style="width:52px;height:52px;border-radius:16px"></div><div style="font:500 10.5px 'Inter',sans-serif;text-align:center;color:#444">Fresh Produce</div></div>
+                <div style="display:flex;flex-direction:column;align-items:center;gap:6px;flex:none;width:58px"><div class="hf-stripe" style="width:52px;height:52px;border-radius:16px"></div><div style="font:500 10.5px 'Inter',sans-serif;text-align:center;color:#444">Meat &amp; Seafood</div></div>
+                <div style="display:flex;flex-direction:column;align-items:center;gap:6px;flex:none;width:58px"><div class="hf-stripe" style="width:52px;height:52px;border-radius:16px"></div><div style="font:500 10.5px 'Inter',sans-serif;text-align:center;color:#444">Dairy</div></div>
+                <div style="display:flex;flex-direction:column;align-items:center;gap:6px;flex:none;width:58px"><div class="hf-stripe" style="width:52px;height:52px;border-radius:16px"></div><div style="font:500 10.5px 'Inter',sans-serif;text-align:center;color:#444">Snacks</div></div>
+                <div style="display:flex;flex-direction:column;align-items:center;gap:6px;flex:none;width:58px"><div class="hf-stripe" style="width:52px;height:52px;border-radius:16px"></div><div style="font:500 10.5px 'Inter',sans-serif;text-align:center;color:#444">Beverages</div></div>
+                <div style="display:flex;flex-direction:column;align-items:center;gap:6px;flex:none;width:58px"><div class="hf-stripe" style="width:52px;height:52px;border-radius:16px"></div><div style="font:500 10.5px 'Inter',sans-serif;text-align:center;color:#444">Household</div></div>
+              </div>
+              <div class="hf-stripe" style="height:120px;margin:0 18px 20px;border-radius:18px">promo banner carousel &nbsp;&middot;&nbsp;&bull;&nbsp;&bull;&nbsp;&bull;</div>
+              <div style="padding:0 18px 10px;font:600 16px 'Inter',sans-serif;flex:none">Stores near you</div>
+              <div style="display:flex;flex-direction:column;gap:12px;padding:0 18px 20px;flex:none">
+                <div class="hf-card" style="display:flex;gap:12px;padding:12px">
+                  <div class="hf-stripe" style="width:56px;height:56px;border-radius:12px;flex:none">logo</div>
+                  <div style="display:flex;flex-direction:column;gap:3px;justify-content:center">
+                    <div style="font:600 14px 'Inter',sans-serif">GreenBasket Market</div>
+                    <div style="font:12px 'Inter',sans-serif;color:#8a8a85">&#9733; 4.8 &nbsp;&middot;&nbsp; 25&ndash;35 min &nbsp;&middot;&nbsp; $2.99 delivery</div>
+                  </div>
+                </div>
+                <div class="hf-card" style="display:flex;gap:12px;padding:12px">
+                  <div class="hf-stripe" style="width:56px;height:56px;border-radius:12px;flex:none">logo</div>
+                  <div style="display:flex;flex-direction:column;gap:3px;justify-content:center">
+                    <div style="font:600 14px 'Inter',sans-serif">Farmhouse Grocers</div>
+                    <div style="font:12px 'Inter',sans-serif;color:#8a8a85">&#9733; 4.6 &nbsp;&middot;&nbsp; 30&ndash;40 min &nbsp;&middot;&nbsp; Free delivery</div>
+                  </div>
+                </div>
+                <div class="hf-card" style="display:flex;gap:12px;padding:12px">
+                  <div class="hf-stripe" style="width:56px;height:56px;border-radius:12px;flex:none">logo</div>
+                  <div style="display:flex;flex-direction:column;gap:3px;justify-content:center">
+                    <div style="font:600 14px 'Inter',sans-serif">Corner Pantry</div>
+                    <div style="font:12px 'Inter',sans-serif;color:#8a8a85">&#9733; 4.4 &nbsp;&middot;&nbsp; 20&ndash;30 min &nbsp;&middot;&nbsp; $1.99 delivery</div>
+                  </div>
+                </div>
+              </div>
+              <div style="flex:1"></div>
+              <div style="position:sticky;bottom:0;background:#fff;border-top:1px solid #eee;display:flex;justify-content:space-around;padding:10px 0 8px;flex:none">
+                <div style="display:flex;flex-direction:column;align-items:center;gap:3px"><div style="font-size:18px;color:#1e7a3d">&#8962;</div><div style="font:500 10px 'Inter',sans-serif;color:#1e7a3d">Home</div></div>
+                <div style="display:flex;flex-direction:column;align-items:center;gap:3px"><div style="font-size:18px;color:#c4c4bf">&#128269;</div><div style="font:500 10px 'Inter',sans-serif;color:#b5b5b0">Search</div></div>
+                <div style="display:flex;flex-direction:column;align-items:center;gap:3px"><div style="font-size:18px;color:#c4c4bf">&#128203;</div><div style="font:500 10px 'Inter',sans-serif;color:#b5b5b0">Orders</div></div>
+                <div style="display:flex;flex-direction:column;align-items:center;gap:3px"><div style="font-size:18px;color:#c4c4bf">&#128722;</div><div style="font:500 10px 'Inter',sans-serif;color:#b5b5b0">Cart</div></div>
+                <div style="display:flex;flex-direction:column;align-items:center;gap:3px"><div style="font-size:18px;color:#c4c4bf">&#128100;</div><div style="font:500 10px 'Inter',sans-serif;color:#b5b5b0">Profile</div></div>
+              </div>
+            </div></div>
+          </div>
+
+          <div class="screen-col">
+            <div class="screen-label hf">2. Store Detail</div>
+            <div class="hf-phone"><div class="hf-inner hf">
+              <div class="hf-stripe" style="height:130px;flex:none">store banner image</div>
+              <div style="padding:14px 18px 8px;display:flex;gap:12px;align-items:flex-start;margin-top:-28px;flex:none">
+                <div class="hf-stripe" style="width:58px;height:58px;border-radius:14px;background:#fff;border:3px solid #fff;box-shadow:0 2px 6px rgba(0,0,0,.08);flex:none">logo</div>
+                <div style="padding-top:30px">
+                  <div style="font:600 16px 'Inter',sans-serif">GreenBasket Market</div>
+                  <div style="font:12px 'Inter',sans-serif;color:#8a8a85">&#9733; 4.8 &nbsp;&middot;&nbsp; 25&ndash;35 min &nbsp;&middot;&nbsp; 1.2 mi</div>
+                </div>
+              </div>
+              <div style="margin:10px 18px 12px;border-radius:12px;padding:10px 14px;color:#9a9a95;font:13px 'Inter',sans-serif;background:#f7f7f5;flex:none">Search within store</div>
+              <div style="display:flex;gap:8px;padding:0 18px 14px;overflow-x:auto;flex:none">
+                <div class="hf-pill" style="padding:7px 16px;background:#1e7a3d;color:#fff">Fruits</div>
+                <div class="hf-pill" style="padding:7px 16px;background:#f7f7f5;color:#555">Vegetables</div>
+                <div class="hf-pill" style="padding:7px 16px;background:#f7f7f5;color:#555">Dairy</div>
+                <div class="hf-pill" style="padding:7px 16px;background:#f7f7f5;color:#555">Bakery</div>
+                <div class="hf-pill" style="padding:7px 16px;background:#f7f7f5;color:#555">Snacks</div>
+              </div>
+              <div style="display:flex;flex-direction:column;gap:10px;padding:0 18px 18px;flex:none">
+                <div class="hf-card" style="display:flex;gap:12px;align-items:center;padding:10px">
+                  <div class="hf-stripe" style="width:48px;height:48px;border-radius:10px;flex:none">img</div>
+                  <div style="flex:1"><div style="font:500 13.5px 'Inter',sans-serif">Bananas</div><div style="font:12px 'Inter',sans-serif;color:#8a8a85">$0.59 / lb</div></div>
+                  <div class="hf-btn" style="width:30px;height:30px;border-radius:50%;display:flex;align-items:center;justify-content:center;flex:none;font-size:16px">+</div>
+                </div>
+                <div class="hf-card" style="display:flex;gap:12px;align-items:center;padding:10px">
+                  <div class="hf-stripe" style="width:48px;height:48px;border-radius:10px;flex:none">img</div>
+                  <div style="flex:1"><div style="font:500 13.5px 'Inter',sans-serif">Red Apples (3pk)</div><div style="font:12px 'Inter',sans-serif;color:#8a8a85">$3.49 / pack</div></div>
+                  <div style="display:flex;align-items:center;gap:8px;background:#1e7a3d;border-radius:20px;padding:5px 10px;flex:none">
+                    <span style="font:13px 'Inter',sans-serif;color:#fff">&minus;</span><span style="font:600 12px 'Inter',sans-serif;color:#fff">2</span><span style="font:13px 'Inter',sans-serif;color:#fff">+</span>
+                  </div>
+                </div>
+                <div class="hf-card" style="display:flex;gap:12px;align-items:center;padding:10px">
+                  <div class="hf-stripe" style="width:48px;height:48px;border-radius:10px;flex:none">img</div>
+                  <div style="flex:1"><div style="font:500 13.5px 'Inter',sans-serif">Avocado</div><div style="font:12px 'Inter',sans-serif;color:#8a8a85">$1.29 / each</div></div>
+                  <div class="hf-btn" style="width:30px;height:30px;border-radius:50%;display:flex;align-items:center;justify-content:center;flex:none;font-size:16px">+</div>
+                </div>
+              </div>
+              <div style="flex:1"></div>
+              <div style="position:sticky;bottom:0;padding:14px 18px;background:#fff;flex:none;border-top:1px solid #eee">
+                <div class="hf-btn" style="padding:13px 16px;display:flex;justify-content:space-between;align-items:center">
+                  <span>View Cart &middot; 2 items</span><span>$4.07</span>
+                </div>
+              </div>
+            </div></div>
+          </div>
+
+          <div class="screen-col">
+            <div class="screen-label hf">3. Product Detail</div>
+            <div class="hf-phone"><div class="hf-inner hf">
+              <div class="hf-stripe" style="height:230px;flex:none">product photo</div>
+              <div style="padding:18px;display:flex;flex-direction:column;gap:8px;flex:none">
+                <div style="font:600 20px 'Inter',sans-serif">Red Apples (3pk)</div>
+                <div style="font:600 16px 'Inter',sans-serif;color:#1e7a3d">$3.49 &middot; per pack</div>
+                <div style="display:flex;align-items:center;gap:14px;background:#f7f7f5;border-radius:24px;padding:8px 18px;width:fit-content;margin-top:8px">
+                  <span style="font:16px 'Inter',sans-serif">&minus;</span><span style="font:600 15px 'Inter',sans-serif">1</span><span style="font:16px 'Inter',sans-serif">+</span>
+                </div>
+                <hr class="hf-hr" style="margin:14px 0">
+                <div style="font:600 14px 'Inter',sans-serif">Description</div>
+                <div style="font:13px 'Inter',sans-serif;color:#6b6b6b;line-height:1.6">Crisp, sweet red apples &mdash; great for snacking or baking. Locally sourced.</div>
+                <div style="font:600 14px 'Inter',sans-serif;margin-top:8px">Nutrition (per apple)</div>
+                <div class="hf-stripe" style="height:64px;border-radius:12px">nutrition table placeholder</div>
+              </div>
+              <div style="flex:1"></div>
+              <div style="position:sticky;bottom:0;padding:14px 18px;background:#fff;flex:none;border-top:1px solid #eee">
+                <div class="hf-btn" style="padding:14px;text-align:center">Add to Cart &middot; $3.49</div>
+              </div>
+            </div></div>
+          </div>
+
+          <div class="screen-col">
+            <div class="screen-label hf">4. Cart</div>
+            <div class="hf-phone"><div class="hf-inner hf">
+              <div style="padding:18px 18px 8px;font:600 19px 'Inter',sans-serif;flex:none">Your Cart</div>
+              <div style="padding:0 18px;flex:none">
+                <div style="font:500 12px 'Inter',sans-serif;color:#8a8a85;margin:10px 0 8px;text-transform:uppercase;letter-spacing:.04em">GreenBasket Market</div>
+                <div style="display:flex;gap:12px;align-items:center;padding:10px 0;border-top:1px solid #eee">
+                  <div class="hf-stripe" style="width:46px;height:46px;border-radius:10px;flex:none">img</div>
+                  <div style="flex:1"><div style="font:500 13.5px 'Inter',sans-serif">Bananas</div><div style="font:12px 'Inter',sans-serif;color:#8a8a85">$0.59 / lb</div></div>
+                  <div style="display:flex;align-items:center;gap:7px;border:1px solid #e4e4e0;border-radius:20px;padding:4px 10px;flex:none"><span style="font:12px 'Inter',sans-serif">&minus;</span><span style="font:600 12px 'Inter',sans-serif">1</span><span style="font:12px 'Inter',sans-serif">+</span></div>
+                </div>
+                <div style="display:flex;gap:12px;align-items:center;padding:10px 0;border-top:1px solid #eee">
+                  <div class="hf-stripe" style="width:46px;height:46px;border-radius:10px;flex:none">img</div>
+                  <div style="flex:1"><div style="font:500 13.5px 'Inter',sans-serif">Red Apples (3pk)</div><div style="font:12px 'Inter',sans-serif;color:#8a8a85">$3.49 / pack</div></div>
+                  <div style="display:flex;align-items:center;gap:7px;border:1px solid #e4e4e0;border-radius:20px;padding:4px 10px;flex:none"><span style="font:12px 'Inter',sans-serif">&minus;</span><span style="font:600 12px 'Inter',sans-serif">2</span><span style="font:12px 'Inter',sans-serif">+</span></div>
+                </div>
+                <div style="text-align:right;padding:4px 0"><span style="font:500 12px 'Inter',sans-serif;color:#b0433a">Remove</span></div>
+              </div>
+              <hr class="hf-hr" style="margin:8px 18px">
+              <div style="padding:0 18px;display:flex;flex-direction:column;gap:6px;flex:none">
+                <div style="border-radius:12px;padding:10px 14px;color:#9a9a95;font:13px 'Inter',sans-serif;background:#f7f7f5">Enter promo code</div>
+              </div>
+              <div style="flex:1"></div>
+              <div style="padding:16px 18px;flex:none;border-top:1px solid #eee">
+                <div style="display:flex;justify-content:space-between;font:13px 'Inter',sans-serif;color:#6b6b6b;margin-bottom:4px"><span>Subtotal</span><span>$7.66</span></div>
+                <div style="display:flex;justify-content:space-between;font:13px 'Inter',sans-serif;color:#6b6b6b;margin-bottom:4px"><span>Delivery fee</span><span>$2.99</span></div>
+                <div style="display:flex;justify-content:space-between;font:600 16px 'Inter',sans-serif;margin:8px 0 12px"><span>Total</span><span>$10.65</span></div>
+                <div class="hf-btn" style="padding:14px;text-align:center">Proceed to Checkout</div>
+              </div>
+            </div></div>
+          </div>
+
+          <div class="screen-col">
+            <div class="screen-label hf">5. Checkout</div>
+            <div class="hf-phone"><div class="hf-inner hf">
+              <div style="padding:18px 18px 8px;font:600 19px 'Inter',sans-serif;flex:none">Checkout</div>
+              <div style="padding:0 18px;display:flex;flex-direction:column;gap:14px;flex:none">
+                <div>
+                  <div style="font:600 12px 'Inter',sans-serif;margin-bottom:6px;color:#444">Delivery Address</div>
+                  <div class="hf-card" style="padding:0;overflow:hidden">
+                    <div class="hf-stripe" style="height:64px">map pin preview</div>
+                    <div style="display:flex;justify-content:space-between;align-items:center;padding:8px 12px"><div style="font:13px 'Inter',sans-serif">124 Maple St.</div><span style="color:#1e7a3d;font:500 12px 'Inter',sans-serif">Edit</span></div>
+                  </div>
+                </div>
+                <div>
+                  <div style="font:600 12px 'Inter',sans-serif;margin-bottom:6px;color:#444">Delivery Time</div>
+                  <div style="display:flex;gap:8px">
+                    <div class="hf-pill" style="flex:1;padding:9px;background:#1e7a3d;color:#fff">ASAP</div>
+                    <div class="hf-pill" style="flex:1;padding:9px;background:#f7f7f5;color:#555">Scheduled</div>
+                  </div>
+                </div>
+                <div>
+                  <div style="font:600 12px 'Inter',sans-serif;margin-bottom:6px;color:#444">Payment Method</div>
+                  <div style="display:flex;flex-direction:column;gap:6px">
+                    <div class="hf-card" style="padding:9px 12px;display:flex;justify-content:space-between;font:13px 'Inter',sans-serif"><span>Card &bull;&bull;&bull;&bull; 4821</span><span style="color:#1e7a3d">&#9679;</span></div>
+                    <div class="hf-card" style="padding:9px 12px;display:flex;justify-content:space-between;font:13px 'Inter',sans-serif;color:#9a9a95"><span>Wallet</span><span>&#9675;</span></div>
+                    <div class="hf-card" style="padding:9px 12px;display:flex;justify-content:space-between;font:13px 'Inter',sans-serif;color:#9a9a95"><span>Cash on Delivery</span><span>&#9675;</span></div>
+                  </div>
+                </div>
+                <div class="hf-card" style="padding:11px 14px;display:flex;justify-content:space-between;font:13px 'Inter',sans-serif"><span>Order summary (3 items)</span><span style="color:#9a9a95">&#9660;</span></div>
+                <div>
+                  <div style="font:600 12px 'Inter',sans-serif;margin-bottom:6px;color:#444">Special Instructions</div>
+                  <div class="hf-stripe" style="height:46px;border-radius:12px;color:#aeaea9">e.g. leave at door</div>
+                </div>
+              </div>
+              <div style="flex:1"></div>
+              <div style="padding:16px 18px;flex:none;border-top:1px solid #eee">
+                <div class="hf-btn" style="padding:14px 16px;display:flex;justify-content:space-between"><span>Place Order</span><span>$10.65</span></div>
+              </div>
+            </div></div>
+          </div>
+
+          <div class="screen-col">
+            <div class="screen-label hf">6. Order Tracking</div>
+            <div class="hf-phone"><div class="hf-inner hf">
+              <div class="hf-stripe" style="height:210px;flex:none">map &middot; rider location + route</div>
+              <div style="padding:16px 18px 4px;flex:none">
+                <div style="font:600 15px 'Inter',sans-serif;color:#1e7a3d">Arriving in ~18 min</div>
+              </div>
+              <div style="padding:10px 18px;display:flex;gap:6px;flex:none">
+                <div style="display:flex;flex-direction:column;align-items:center;flex:1"><div style="width:14px;height:14px;border-radius:50%;background:#1e7a3d"></div><div style="font:500 9.5px 'Inter',sans-serif;margin-top:5px;text-align:center;color:#444">Confirmed</div></div>
+                <div style="display:flex;flex-direction:column;align-items:center;flex:1"><div style="width:14px;height:14px;border-radius:50%;background:#1e7a3d"></div><div style="font:500 9.5px 'Inter',sans-serif;margin-top:5px;text-align:center;color:#444">Preparing</div></div>
+                <div style="display:flex;flex-direction:column;align-items:center;flex:1"><div style="width:14px;height:14px;border-radius:50%;background:#1e7a3d"></div><div style="font:500 9.5px 'Inter',sans-serif;margin-top:5px;text-align:center;color:#444">Picked Up</div></div>
+                <div style="display:flex;flex-direction:column;align-items:center;flex:1"><div style="width:14px;height:14px;border-radius:50%;background:#e4e4e0"></div><div style="font:500 9.5px 'Inter',sans-serif;margin-top:5px;text-align:center;color:#9a9a95">On the way</div></div>
+                <div style="display:flex;flex-direction:column;align-items:center;flex:1"><div style="width:14px;height:14px;border-radius:50%;background:#e4e4e0"></div><div style="font:500 9.5px 'Inter',sans-serif;margin-top:5px;text-align:center;color:#9a9a95">Delivered</div></div>
+              </div>
+              <div class="hf-card" style="margin:12px 18px;padding:12px;display:flex;gap:12px;align-items:center;flex:none">
+                <div class="hf-stripe" style="width:44px;height:44px;border-radius:50%;flex:none">photo</div>
+                <div style="flex:1"><div style="font:600 13.5px 'Inter',sans-serif">Miguel R.</div><div style="font:12px 'Inter',sans-serif;color:#8a8a85">&#9733; 4.9 rider</div></div>
+                <div class="hf-btn" style="width:36px;height:36px;border-radius:50%;display:flex;align-items:center;justify-content:center;flex:none">&#128222;</div>
+              </div>
+              <div class="hf-card" style="margin:0 18px;padding:10px 14px;display:flex;justify-content:space-between;font:13px 'Inter',sans-serif;flex:none"><span>Order details (3 items)</span><span style="color:#9a9a95">&#9660;</span></div>
+              <div style="flex:1"></div>
+            </div></div>
+          </div>
+
+        </div>
+      </div>
+    </div>
+  </div>
+  <p class="dv-next hf">Try next: &ldquo;darker header on <a href="#2a">2a</a>&rdquo; &middot; &ldquo;rounded/friendly font instead of Inter&rdquo; &middot; &ldquo;add empty states&rdquo;</p>
+</section>
+
+<section class="dv-turn" id="t1">
+  <div class="dv-thd"><a class="dv-tid" href="#t1">1</a><span class="dv-tname">Customer flow &mdash; two directions, full 6-screen journey each</span></div>
+  <div class="dv-opts">
+
+    <div class="dv-opt" id="1a">
+      <div class="dv-olabel"><a class="dv-oid" href="#1a">1a</a>List-first &middot; standard bottom tabs</div>
+      <div class="dv-card">
+        <div class="screens-row">
+
+          <div class="screen-col">
+            <div class="screen-label">1. Home</div>
+            <div class="phone"><div class="phone-inner">
+              <div style="padding:14px 16px 8px;display:flex;justify-content:space-between;align-items:flex-start;flex:none">
+                <div>
+                  <div style="font:12px monospace;color:#888">DELIVER TO</div>
+                  <div style="font:18px 'Patrick Hand',cursive;display:flex;align-items:center;gap:6px">124 Maple St. <a href="#" class="tag-green" style="font-size:13px">change</a></div>
+                </div>
+                <div style="width:34px;height:34px;border:2px solid #1a1a1a;border-radius:50%;display:flex;align-items:center;justify-content:center;font:16px serif;flex:none">&#128276;</div>
+              </div>
+              <div style="margin:6px 16px 14px;border:2px solid #1a1a1a;border-radius:10px;padding:10px 12px;color:#888;font:15px 'Patrick Hand',cursive;flex:none">&#128269;&nbsp; Search stores or products</div>
+              <div style="display:flex;gap:12px;padding:0 16px 16px;overflow-x:auto;flex:none">
+                <div style="display:flex;flex-direction:column;align-items:center;gap:5px;flex:none;width:64px"><div style="width:52px;height:52px;border:2px solid #1a1a1a;border-radius:50%" class="stripe"></div><div style="font:11px 'Patrick Hand',cursive;text-align:center">Fresh Produce</div></div>
+                <div style="display:flex;flex-direction:column;align-items:center;gap:5px;flex:none;width:64px"><div style="width:52px;height:52px;border:2px solid #1a1a1a;border-radius:50%" class="stripe"></div><div style="font:11px 'Patrick Hand',cursive;text-align:center">Meat &amp; Seafood</div></div>
+                <div style="display:flex;flex-direction:column;align-items:center;gap:5px;flex:none;width:64px"><div style="width:52px;height:52px;border:2px solid #1a1a1a;border-radius:50%" class="stripe"></div><div style="font:11px 'Patrick Hand',cursive;text-align:center">Dairy</div></div>
+                <div style="display:flex;flex-direction:column;align-items:center;gap:5px;flex:none;width:64px"><div style="width:52px;height:52px;border:2px solid #1a1a1a;border-radius:50%" class="stripe"></div><div style="font:11px 'Patrick Hand',cursive;text-align:center">Snacks</div></div>
+                <div style="display:flex;flex-direction:column;align-items:center;gap:5px;flex:none;width:64px"><div style="width:52px;height:52px;border:2px solid #1a1a1a;border-radius:50%" class="stripe"></div><div style="font:11px 'Patrick Hand',cursive;text-align:center">Beverages</div></div>
+                <div style="display:flex;flex-direction:column;align-items:center;gap:5px;flex:none;width:64px"><div style="width:52px;height:52px;border:2px solid #1a1a1a;border-radius:50%" class="stripe"></div><div style="font:11px 'Patrick Hand',cursive;text-align:center">Household</div></div>
+              </div>
+              <div class="stripe" style="height:110px;margin:0 16px 16px;border:2px solid #1a1a1a;border-radius:12px">promo banner carousel &middot; &bull; &bull; &bull;</div>
+              <div style="padding:0 16px 8px;font:16px 'Patrick Hand',cursive;font-weight:600;flex:none">Stores near you</div>
+              <div style="display:flex;flex-direction:column;gap:12px;padding:0 16px 16px;flex:none">
+                <div style="display:flex;gap:10px;border:2px solid #1a1a1a;border-radius:12px;padding:10px">
+                  <div class="stripe" style="width:56px;height:56px;border-radius:8px;flex:none">logo</div>
+                  <div style="display:flex;flex-direction:column;gap:3px;justify-content:center">
+                    <div style="font:15px 'Patrick Hand',cursive;font-weight:600">GreenBasket Market</div>
+                    <div style="font:12px 'Patrick Hand',cursive;color:#666">&#9733; 4.8 &nbsp;&middot;&nbsp; 25-35 min &nbsp;&middot;&nbsp; $2.99 delivery</div>
+                  </div>
+                </div>
+                <div style="display:flex;gap:10px;border:2px solid #1a1a1a;border-radius:12px;padding:10px">
+                  <div class="stripe" style="width:56px;height:56px;border-radius:8px;flex:none">logo</div>
+                  <div style="display:flex;flex-direction:column;gap:3px;justify-content:center">
+                    <div style="font:15px 'Patrick Hand',cursive;font-weight:600">Farmhouse Grocers</div>
+                    <div style="font:12px 'Patrick Hand',cursive;color:#666">&#9733; 4.6 &nbsp;&middot;&nbsp; 30-40 min &nbsp;&middot;&nbsp; Free delivery</div>
+                  </div>
+                </div>
+                <div style="display:flex;gap:10px;border:2px solid #1a1a1a;border-radius:12px;padding:10px">
+                  <div class="stripe" style="width:56px;height:56px;border-radius:8px;flex:none">logo</div>
+                  <div style="display:flex;flex-direction:column;gap:3px;justify-content:center">
+                    <div style="font:15px 'Patrick Hand',cursive;font-weight:600">Corner Pantry</div>
+                    <div style="font:12px 'Patrick Hand',cursive;color:#666">&#9733; 4.4 &nbsp;&middot;&nbsp; 20-30 min &nbsp;&middot;&nbsp; $1.99 delivery</div>
+                  </div>
+                </div>
+              </div>
+              <div style="flex:1"></div>
+              <div style="position:sticky;bottom:0;background:#fff;border-top:2px solid #1a1a1a;display:flex;justify-content:space-around;padding:10px 0;flex:none">
+                <div style="display:flex;flex-direction:column;align-items:center;gap:2px"><div style="font-size:18px">&#8962;</div><div style="font:10px 'Patrick Hand',cursive" class="tag-green">Home</div></div>
+                <div style="display:flex;flex-direction:column;align-items:center;gap:2px"><div style="font-size:18px">&#128269;</div><div style="font:10px 'Patrick Hand',cursive">Search</div></div>
+                <div style="display:flex;flex-direction:column;align-items:center;gap:2px"><div style="font-size:18px">&#128203;</div><div style="font:10px 'Patrick Hand',cursive">Orders</div></div>
+                <div style="display:flex;flex-direction:column;align-items:center;gap:2px"><div style="font-size:18px">&#128722;</div><div style="font:10px 'Patrick Hand',cursive">Cart</div></div>
+                <div style="display:flex;flex-direction:column;align-items:center;gap:2px"><div style="font-size:18px">&#128100;</div><div style="font:10px 'Patrick Hand',cursive">Profile</div></div>
+              </div>
+            </div></div>
+          </div>
+
+          <div class="screen-col">
+            <div class="screen-label">2. Store Detail</div>
+            <div class="phone"><div class="phone-inner">
+              <div class="stripe" style="height:130px;flex:none">store banner image</div>
+              <div style="padding:12px 16px 6px;display:flex;gap:10px;align-items:flex-start;margin-top:-24px;flex:none">
+                <div class="stripe" style="width:56px;height:56px;border:2px solid #1a1a1a;border-radius:10px;background:#fff;flex:none">logo</div>
+                <div style="padding-top:26px">
+                  <div style="font:17px 'Patrick Hand',cursive;font-weight:600">GreenBasket Market</div>
+                  <div style="font:12px 'Patrick Hand',cursive;color:#666">&#9733; 4.8 &nbsp;&middot;&nbsp; 25-35 min &nbsp;&middot;&nbsp; 1.2 mi</div>
+                </div>
+              </div>
+              <div style="margin:8px 16px 10px;border:2px solid #1a1a1a;border-radius:10px;padding:8px 12px;color:#888;font:14px 'Patrick Hand',cursive;flex:none">&#128269;&nbsp; Search within store</div>
+              <div style="display:flex;gap:8px;padding:0 16px 12px;overflow-x:auto;flex:none">
+                <div class="pill" style="padding:6px 14px;background:#3a8f52;color:#fff;border-color:#1a1a1a">Fruits</div>
+                <div class="pill" style="padding:6px 14px">Vegetables</div>
+                <div class="pill" style="padding:6px 14px">Dairy</div>
+                <div class="pill" style="padding:6px 14px">Bakery</div>
+                <div class="pill" style="padding:6px 14px">Snacks</div>
+              </div>
+              <div style="display:flex;flex-direction:column;gap:10px;padding:0 16px 16px;flex:none">
+                <div style="display:flex;gap:10px;align-items:center;border:2px solid #1a1a1a;border-radius:10px;padding:8px">
+                  <div class="stripe" style="width:48px;height:48px;border-radius:6px;flex:none">img</div>
+                  <div style="flex:1"><div style="font:14px 'Patrick Hand',cursive">Bananas</div><div style="font:12px 'Patrick Hand',cursive;color:#666">$0.59 / lb</div></div>
+                  <div class="btn-outline" style="width:30px;height:30px;border-radius:50%;display:flex;align-items:center;justify-content:center;flex:none;font-size:16px">+</div>
+                </div>
+                <div style="display:flex;gap:10px;align-items:center;border:2px solid #1a1a1a;border-radius:10px;padding:8px">
+                  <div class="stripe" style="width:48px;height:48px;border-radius:6px;flex:none">img</div>
+                  <div style="flex:1"><div style="font:14px 'Patrick Hand',cursive">Red Apples (3pk)</div><div style="font:12px 'Patrick Hand',cursive;color:#666">$3.49 / pack</div></div>
+                  <div style="display:flex;align-items:center;gap:6px;border:2px solid #1a1a1a;border-radius:20px;padding:2px 8px;flex:none">
+                    <span style="font:14px monospace">-</span><span style="font:13px 'Patrick Hand',cursive">2</span><span style="font:14px monospace">+</span>
+                  </div>
+                </div>
+                <div style="display:flex;gap:10px;align-items:center;border:2px solid #1a1a1a;border-radius:10px;padding:8px">
+                  <div class="stripe" style="width:48px;height:48px;border-radius:6px;flex:none">img</div>
+                  <div style="flex:1"><div style="font:14px 'Patrick Hand',cursive">Avocado</div><div style="font:12px 'Patrick Hand',cursive;color:#666">$1.29 / each</div></div>
+                  <div class="btn-outline" style="width:30px;height:30px;border-radius:50%;display:flex;align-items:center;justify-content:center;flex:none;font-size:16px">+</div>
+                </div>
+              </div>
+              <div style="flex:1"></div>
+              <div style="position:sticky;bottom:0;padding:12px 16px;background:#fff;flex:none">
+                <div class="btn-solid" style="padding:12px;display:flex;justify-content:space-between;align-items:center;padding-left:16px;padding-right:16px">
+                  <span>View Cart &middot; 2 items</span><span>$4.07</span>
+                </div>
+              </div>
+            </div></div>
+          </div>
+
+          <div class="screen-col">
+            <div class="screen-label">3. Product Detail</div>
+            <div class="phone"><div class="phone-inner">
+              <div class="stripe" style="height:220px;flex:none">product photo</div>
+              <div style="padding:16px;display:flex;flex-direction:column;gap:8px;flex:none">
+                <div style="font:20px 'Patrick Hand',cursive;font-weight:600">Red Apples (3pk)</div>
+                <div style="font:16px 'Patrick Hand',cursive" class="tag-green">$3.49 &middot; per pack</div>
+                <div style="display:flex;align-items:center;gap:12px;border:2px solid #1a1a1a;border-radius:24px;padding:6px 16px;width:fit-content;margin-top:6px">
+                  <span style="font:18px monospace">-</span><span style="font:15px 'Patrick Hand',cursive">1</span><span style="font:18px monospace">+</span>
+                </div>
+                <hr class="hairline" style="margin:12px 0">
+                <div style="font:14px 'Patrick Hand',cursive;font-weight:600">Description</div>
+                <div style="font:13px 'Patrick Hand',cursive;color:#666;line-height:1.5">crisp, sweet red apples &mdash; great for snacking or baking. locally sourced.</div>
+                <div style="font:14px 'Patrick Hand',cursive;font-weight:600;margin-top:8px">Nutrition (per apple)</div>
+                <div class="stripe" style="height:60px;border-radius:8px">nutrition table placeholder</div>
+              </div>
+              <div style="flex:1"></div>
+              <div style="position:sticky;bottom:0;padding:12px 16px;background:#fff;flex:none">
+                <div class="btn-solid" style="padding:13px;text-align:center">Add to Cart &middot; $3.49</div>
+              </div>
+            </div></div>
+          </div>
+
+          <div class="screen-col">
+            <div class="screen-label">4. Cart</div>
+            <div class="phone"><div class="phone-inner">
+              <div style="padding:16px 16px 6px;font:19px 'Patrick Hand',cursive;font-weight:600;flex:none">Your Cart</div>
+              <div style="padding:0 16px;flex:none">
+                <div style="font:13px 'Patrick Hand',cursive;color:#666;margin:8px 0 6px">GreenBasket Market</div>
+                <div style="display:flex;gap:10px;align-items:center;padding:8px 0;border-top:2px dashed #1a1a1a;opacity:1">
+                  <div class="stripe" style="width:44px;height:44px;border-radius:6px;flex:none">img</div>
+                  <div style="flex:1"><div style="font:14px 'Patrick Hand',cursive">Bananas</div><div style="font:12px 'Patrick Hand',cursive;color:#666">$0.59 / lb</div></div>
+                  <div style="display:flex;align-items:center;gap:6px;border:2px solid #1a1a1a;border-radius:20px;padding:2px 8px;flex:none"><span style="font:13px monospace">-</span><span style="font:12px 'Patrick Hand',cursive">1</span><span style="font:13px monospace">+</span></div>
+                </div>
+                <div style="display:flex;gap:10px;align-items:center;padding:8px 0;border-top:2px dashed #1a1a1a">
+                  <div class="stripe" style="width:44px;height:44px;border-radius:6px;flex:none">img</div>
+                  <div style="flex:1"><div style="font:14px 'Patrick Hand',cursive">Red Apples (3pk)</div><div style="font:12px 'Patrick Hand',cursive;color:#666">$3.49 / pack</div></div>
+                  <div style="display:flex;align-items:center;gap:6px;border:2px solid #1a1a1a;border-radius:20px;padding:2px 8px;flex:none"><span style="font:13px monospace">-</span><span style="font:12px 'Patrick Hand',cursive">2</span><span style="font:13px monospace">+</span></div>
+                </div>
+                <div style="text-align:right;padding:2px 0"><a href="#" style="font:12px 'Patrick Hand',cursive;color:#a33">remove</a></div>
+              </div>
+              <hr class="hairline" style="margin:10px 16px">
+              <div style="padding:0 16px;display:flex;flex-direction:column;gap:6px;flex:none">
+                <div style="border:2px solid #1a1a1a;border-radius:8px;padding:8px 12px;color:#888;font:13px 'Patrick Hand',cursive">enter promo code</div>
+              </div>
+              <div style="flex:1"></div>
+              <div style="padding:14px 16px;flex:none;border-top:2px solid #1a1a1a">
+                <div style="display:flex;justify-content:space-between;font:13px 'Patrick Hand',cursive;color:#666;margin-bottom:3px"><span>Subtotal</span><span>$7.66</span></div>
+                <div style="display:flex;justify-content:space-between;font:13px 'Patrick Hand',cursive;color:#666;margin-bottom:3px"><span>Delivery fee</span><span>$2.99</span></div>
+                <div style="display:flex;justify-content:space-between;font:16px 'Patrick Hand',cursive;font-weight:600;margin:6px 0 10px"><span>Total</span><span>$10.65</span></div>
+                <div class="btn-solid" style="padding:13px;text-align:center">Proceed to Checkout</div>
+              </div>
+            </div></div>
+          </div>
+
+          <div class="screen-col">
+            <div class="screen-label">5. Checkout</div>
+            <div class="phone"><div class="phone-inner">
+              <div style="padding:16px 16px 6px;font:19px 'Patrick Hand',cursive;font-weight:600;flex:none">Checkout</div>
+              <div style="padding:0 16px;display:flex;flex-direction:column;gap:12px;flex:none">
+                <div>
+                  <div style="font:13px 'Patrick Hand',cursive;font-weight:600;margin-bottom:4px">Delivery Address</div>
+                  <div class="stripe" style="height:70px;border:2px solid #1a1a1a;border-radius:10px;margin-bottom:4px">map pin preview</div>
+                  <div style="display:flex;justify-content:space-between;align-items:center"><div style="font:13px 'Patrick Hand',cursive">124 Maple St.</div><a href="#" class="tag-green" style="font-size:12px">edit</a></div>
+                </div>
+                <div>
+                  <div style="font:13px 'Patrick Hand',cursive;font-weight:600;margin-bottom:4px">Delivery Time</div>
+                  <div style="display:flex;gap:8px">
+                    <div class="pill" style="flex:1;padding:8px;background:#3a8f52;color:#fff;border-color:#1a1a1a">ASAP</div>
+                    <div class="pill" style="flex:1;padding:8px">Scheduled</div>
+                  </div>
+                </div>
+                <div>
+                  <div style="font:13px 'Patrick Hand',cursive;font-weight:600;margin-bottom:4px">Payment Method</div>
+                  <div style="display:flex;flex-direction:column;gap:6px">
+                    <div style="border:2px solid #1a1a1a;border-radius:8px;padding:8px 12px;display:flex;justify-content:space-between;font:13px 'Patrick Hand',cursive"><span>&#128179; Card &bull;&bull;&bull;&bull; 4821</span><span>&#9679;</span></div>
+                    <div style="border:2px solid #1a1a1a;border-radius:8px;padding:8px 12px;display:flex;justify-content:space-between;font:13px 'Patrick Hand',cursive;opacity:.6"><span>&#128176; Wallet</span><span>&#9675;</span></div>
+                    <div style="border:2px solid #1a1a1a;border-radius:8px;padding:8px 12px;display:flex;justify-content:space-between;font:13px 'Patrick Hand',cursive;opacity:.6"><span>&#128181; Cash on Delivery</span><span>&#9675;</span></div>
+                  </div>
+                </div>
+                <div style="border:2px solid #1a1a1a;border-radius:8px;padding:10px 12px;display:flex;justify-content:space-between;font:13px 'Patrick Hand',cursive"><span>Order summary (3 items)</span><span>&#9660;</span></div>
+                <div>
+                  <div style="font:13px 'Patrick Hand',cursive;font-weight:600;margin-bottom:4px">Special Instructions</div>
+                  <div class="stripe" style="height:44px;border:2px solid #1a1a1a;border-radius:8px;color:#999">e.g. leave at door</div>
+                </div>
+              </div>
+              <div style="flex:1"></div>
+              <div style="padding:14px 16px;flex:none;border-top:2px solid #1a1a1a">
+                <div class="btn-solid" style="padding:13px;display:flex;justify-content:space-between;padding-left:16px;padding-right:16px"><span>Place Order</span><span>$10.65</span></div>
+              </div>
+            </div></div>
+          </div>
+
+          <div class="screen-col">
+            <div class="screen-label">6. Order Tracking</div>
+            <div class="phone"><div class="phone-inner">
+              <div class="stripe" style="height:200px;flex:none">map &middot; rider location + route</div>
+              <div style="padding:14px 16px 4px;flex:none">
+                <div style="font:15px 'Patrick Hand',cursive;font-weight:600" class="tag-green">Arriving in ~18 min</div>
+              </div>
+              <div style="padding:8px 16px;display:flex;gap:6px;flex:none">
+                <div style="display:flex;flex-direction:column;align-items:center;flex:1"><div style="width:16px;height:16px;border-radius:50%;background:#3a8f52;border:2px solid #1a1a1a"></div><div style="font:10px 'Patrick Hand',cursive;margin-top:4px;text-align:center">Confirmed</div></div>
+                <div style="display:flex;flex-direction:column;align-items:center;flex:1"><div style="width:16px;height:16px;border-radius:50%;background:#3a8f52;border:2px solid #1a1a1a"></div><div style="font:10px 'Patrick Hand',cursive;margin-top:4px;text-align:center">Preparing</div></div>
+                <div style="display:flex;flex-direction:column;align-items:center;flex:1"><div style="width:16px;height:16px;border-radius:50%;background:#3a8f52;border:2px solid #1a1a1a"></div><div style="font:10px 'Patrick Hand',cursive;margin-top:4px;text-align:center">Picked Up</div></div>
+                <div style="display:flex;flex-direction:column;align-items:center;flex:1"><div style="width:16px;height:16px;border-radius:50%;background:#fff;border:2px solid #1a1a1a"></div><div style="font:10px 'Patrick Hand',cursive;margin-top:4px;text-align:center">On the way</div></div>
+                <div style="display:flex;flex-direction:column;align-items:center;flex:1"><div style="width:16px;height:16px;border-radius:50%;background:#fff;border:2px solid #1a1a1a"></div><div style="font:10px 'Patrick Hand',cursive;margin-top:4px;text-align:center">Delivered</div></div>
+              </div>
+              <div style="margin:10px 16px;border:2px solid #1a1a1a;border-radius:12px;padding:10px;display:flex;gap:10px;align-items:center;flex:none">
+                <div class="stripe" style="width:44px;height:44px;border-radius:50%;flex:none">photo</div>
+                <div style="flex:1"><div style="font:14px 'Patrick Hand',cursive;font-weight:600">Miguel R.</div><div style="font:12px 'Patrick Hand',cursive;color:#666">&#9733; 4.9 rider</div></div>
+                <div class="btn-outline" style="width:36px;height:36px;border-radius:50%;display:flex;align-items:center;justify-content:center;flex:none">&#128222;</div>
+              </div>
+              <div style="margin:0 16px;border:2px solid #1a1a1a;border-radius:10px;padding:10px 12px;display:flex;justify-content:space-between;font:13px 'Patrick Hand',cursive;flex:none"><span>Order details (3 items)</span><span>&#9660;</span></div>
+              <div style="flex:1"></div>
+            </div></div>
+          </div>
+
+        </div>
+      </div>
+    </div>
+
+    <div class="dv-opt" id="1b">
+      <div class="dv-olabel"><a class="dv-oid" href="#1b">1b</a>Grid-first &middot; floating pill nav</div>
+      <div class="dv-card">
+        <div class="screens-row">
+
+          <div class="screen-col">
+            <div class="screen-label">1. Home</div>
+            <div class="phone"><div class="phone-inner" style="background:#fafaf8">
+              <div style="padding:16px 16px 10px;display:flex;justify-content:space-between;align-items:center;flex:none">
+                <div style="display:flex;flex-direction:column">
+                  <div style="font:12px monospace;color:#888">DELIVERING TO</div>
+                  <div style="font:16px 'Patrick Hand',cursive;font-weight:600">124 Maple St. <a href="#" class="tag-green" style="font-size:12px;font-weight:400">(change)</a></div>
+                </div>
+                <div style="width:36px;height:36px;background:#3a8f52;border-radius:10px;display:flex;align-items:center;justify-content:center;color:#fff;font-size:16px;flex:none">&#128276;</div>
+              </div>
+              <div style="margin:0 16px 16px;border-radius:14px;padding:11px 14px;color:#fff;background:#1a1a1a;font:15px 'Patrick Hand',cursive;flex:none">&#128269;&nbsp; Search stores or products</div>
+              <div style="display:grid;grid-template-columns:repeat(3,1fr);gap:10px;padding:0 16px 16px;flex:none">
+                <div style="display:flex;flex-direction:column;align-items:center;gap:5px;border:2px solid #1a1a1a;border-radius:12px;padding:8px"><div style="width:34px;height:34px" class="stripe"></div><div style="font:11px 'Patrick Hand',cursive;text-align:center">Fresh Produce</div></div>
+                <div style="display:flex;flex-direction:column;align-items:center;gap:5px;border:2px solid #1a1a1a;border-radius:12px;padding:8px"><div style="width:34px;height:34px" class="stripe"></div><div style="font:11px 'Patrick Hand',cursive;text-align:center">Meat &amp; Seafood</div></div>
+                <div style="display:flex;flex-direction:column;align-items:center;gap:5px;border:2px solid #1a1a1a;border-radius:12px;padding:8px"><div style="width:34px;height:34px" class="stripe"></div><div style="font:11px 'Patrick Hand',cursive;text-align:center">Dairy</div></div>
+                <div style="display:flex;flex-direction:column;align-items:center;gap:5px;border:2px solid #1a1a1a;border-radius:12px;padding:8px"><div style="width:34px;height:34px" class="stripe"></div><div style="font:11px 'Patrick Hand',cursive;text-align:center">Snacks</div></div>
+                <div style="display:flex;flex-direction:column;align-items:center;gap:5px;border:2px solid #1a1a1a;border-radius:12px;padding:8px"><div style="width:34px;height:34px" class="stripe"></div><div style="font:11px 'Patrick Hand',cursive;text-align:center">Beverages</div></div>
+                <div style="display:flex;flex-direction:column;align-items:center;gap:5px;border:2px solid #1a1a1a;border-radius:12px;padding:8px"><div style="width:34px;height:34px" class="stripe"></div><div style="font:11px 'Patrick Hand',cursive;text-align:center">Household</div></div>
+              </div>
+              <div class="stripe" style="height:100px;margin:0 16px 16px;border-radius:14px">promo banner &middot; &bull; &bull; &bull;</div>
+              <div style="padding:0 16px 8px;font:16px 'Patrick Hand',cursive;font-weight:600;flex:none">Stores near you</div>
+              <div style="display:grid;grid-template-columns:1fr 1fr;gap:10px;padding:0 16px 70px;flex:none">
+                <div style="border:2px solid #1a1a1a;border-radius:12px;overflow:hidden">
+                  <div class="stripe" style="height:60px">logo</div>
+                  <div style="padding:8px"><div style="font:13px 'Patrick Hand',cursive;font-weight:600">GreenBasket</div><div style="font:11px 'Patrick Hand',cursive;color:#666">&#9733;4.8 &middot; 25-35m</div></div>
+                </div>
+                <div style="border:2px solid #1a1a1a;border-radius:12px;overflow:hidden">
+                  <div class="stripe" style="height:60px">logo</div>
+                  <div style="padding:8px"><div style="font:13px 'Patrick Hand',cursive;font-weight:600">Farmhouse</div><div style="font:11px 'Patrick Hand',cursive;color:#666">&#9733;4.6 &middot; 30-40m</div></div>
+                </div>
+                <div style="border:2px solid #1a1a1a;border-radius:12px;overflow:hidden">
+                  <div class="stripe" style="height:60px">logo</div>
+                  <div style="padding:8px"><div style="font:13px 'Patrick Hand',cursive;font-weight:600">Corner Pantry</div><div style="font:11px 'Patrick Hand',cursive;color:#666">&#9733;4.4 &middot; 20-30m</div></div>
+                </div>
+                <div style="border:2px solid #1a1a1a;border-radius:12px;overflow:hidden">
+                  <div class="stripe" style="height:60px">logo</div>
+                  <div style="padding:8px"><div style="font:13px 'Patrick Hand',cursive;font-weight:600">Value Mart</div><div style="font:11px 'Patrick Hand',cursive;color:#666">&#9733;4.3 &middot; 35-45m</div></div>
+                </div>
+              </div>
+              <div style="flex:1"></div>
+              <div style="position:sticky;bottom:12px;margin:0 auto;background:#1a1a1a;border-radius:30px;display:flex;justify-content:space-around;padding:10px 18px;flex:none;width:calc(100% - 32px)">
+                <div style="color:#fff;font-size:17px">&#8962;</div>
+                <div style="color:#888;font-size:17px">&#128269;</div>
+                <div style="color:#888;font-size:17px">&#128203;</div>
+                <div style="color:#888;font-size:17px">&#128722;</div>
+                <div style="color:#888;font-size:17px">&#128100;</div>
+              </div>
+            </div></div>
+          </div>
+
+          <div class="screen-col">
+            <div class="screen-label">2. Store Detail</div>
+            <div class="phone"><div class="phone-inner">
+              <div class="stripe" style="height:120px;flex:none">store banner image</div>
+              <div style="padding:10px 16px;display:flex;gap:10px;align-items:center;flex:none">
+                <div class="stripe" style="width:44px;height:44px;border-radius:10px;flex:none">logo</div>
+                <div style="flex:1"><div style="font:16px 'Patrick Hand',cursive;font-weight:600">GreenBasket Market</div><div style="font:12px 'Patrick Hand',cursive;color:#666">&#9733; 4.8 &middot; 25-35 min &middot; 1.2 mi</div></div>
+              </div>
+              <div style="margin:0 16px 10px;border-radius:10px;padding:8px 12px;color:#fff;background:#1a1a1a;font:13px 'Patrick Hand',cursive;flex:none">&#128269;&nbsp; Search within store</div>
+              <div style="display:flex;gap:8px;padding:0 16px 12px;overflow-x:auto;flex:none">
+                <div class="pill" style="padding:6px 14px;background:#3a8f52;color:#fff;border-color:#1a1a1a">Fruits</div>
+                <div class="pill" style="padding:6px 14px">Vegetables</div>
+                <div class="pill" style="padding:6px 14px">Dairy</div>
+                <div class="pill" style="padding:6px 14px">Bakery</div>
+              </div>
+              <div style="display:grid;grid-template-columns:1fr 1fr;gap:10px;padding:0 16px 16px;flex:none">
+                <div style="border:2px solid #1a1a1a;border-radius:10px;overflow:hidden;position:relative">
+                  <div class="stripe" style="height:70px">img</div>
+                  <div style="padding:8px"><div style="font:13px 'Patrick Hand',cursive">Bananas</div><div style="font:12px 'Patrick Hand',cursive;color:#666">$0.59/lb</div></div>
+                  <div class="btn-outline" style="position:absolute;top:60px;right:8px;width:26px;height:26px;border-radius:50%;display:flex;align-items:center;justify-content:center;background:#fff">+</div>
+                </div>
+                <div style="border:2px solid #1a1a1a;border-radius:10px;overflow:hidden;position:relative">
+                  <div class="stripe" style="height:70px">img</div>
+                  <div style="padding:8px"><div style="font:13px 'Patrick Hand',cursive">Red Apples</div><div style="font:12px 'Patrick Hand',cursive;color:#666">$3.49/pk</div></div>
+                  <div style="position:absolute;top:56px;right:8px;display:flex;align-items:center;gap:5px;border:2px solid #1a1a1a;border-radius:16px;padding:2px 6px;background:#fff;font-size:11px"><span>-</span><span>2</span><span>+</span></div>
+                </div>
+                <div style="border:2px solid #1a1a1a;border-radius:10px;overflow:hidden;position:relative">
+                  <div class="stripe" style="height:70px">img</div>
+                  <div style="padding:8px"><div style="font:13px 'Patrick Hand',cursive">Avocado</div><div style="font:12px 'Patrick Hand',cursive;color:#666">$1.29 ea</div></div>
+                  <div class="btn-outline" style="position:absolute;top:60px;right:8px;width:26px;height:26px;border-radius:50%;display:flex;align-items:center;justify-content:center;background:#fff">+</div>
+                </div>
+                <div style="border:2px solid #1a1a1a;border-radius:10px;overflow:hidden;position:relative">
+                  <div class="stripe" style="height:70px">img</div>
+                  <div style="padding:8px"><div style="font:13px 'Patrick Hand',cursive">Oranges</div><div style="font:12px 'Patrick Hand',cursive;color:#666">$2.19/bag</div></div>
+                  <div class="btn-outline" style="position:absolute;top:60px;right:8px;width:26px;height:26px;border-radius:50%;display:flex;align-items:center;justify-content:center;background:#fff">+</div>
+                </div>
+              </div>
+              <div style="flex:1"></div>
+              <div style="position:sticky;bottom:0;padding:12px 16px;background:#fff;flex:none">
+                <div class="btn-solid" style="padding:12px;display:flex;justify-content:space-between;padding-left:16px;padding-right:16px"><span>View Cart &middot; 2 items</span><span>$4.07</span></div>
+              </div>
+            </div></div>
+          </div>
+
+          <div class="screen-col">
+            <div class="screen-label">3. Product Detail</div>
+            <div class="phone"><div class="phone-inner">
+              <div style="padding:12px 16px;flex:none"><div class="btn-outline" style="width:32px;height:32px;border-radius:50%;display:flex;align-items:center;justify-content:center">&#8592;</div></div>
+              <div class="stripe" style="height:200px;margin:0 16px 16px;border-radius:16px;flex:none">product photo</div>
+              <div style="padding:0 16px;display:flex;flex-direction:column;gap:6px;flex:none">
+                <div style="display:flex;justify-content:space-between;align-items:flex-start">
+                  <div style="font:19px 'Patrick Hand',cursive;font-weight:600">Red Apples (3pk)</div>
+                  <div style="display:flex;align-items:center;gap:10px;border:2px solid #1a1a1a;border-radius:20px;padding:4px 12px"><span>-</span><span style="font:14px 'Patrick Hand',cursive">1</span><span>+</span></div>
+                </div>
+                <div style="font:16px 'Patrick Hand',cursive" class="tag-green">$3.49 &middot; per pack</div>
+                <hr class="hairline" style="margin:10px 0">
+                <div style="font:14px 'Patrick Hand',cursive;font-weight:600">Description</div>
+                <div style="font:13px 'Patrick Hand',cursive;color:#666;line-height:1.5">crisp, sweet red apples &mdash; great for snacking or baking.</div>
+                <div class="stripe" style="height:56px;border-radius:10px;margin-top:6px">nutrition info</div>
+              </div>
+              <div style="flex:1"></div>
+              <div style="position:sticky;bottom:0;padding:12px 16px;background:#fff;flex:none">
+                <div class="btn-solid" style="padding:13px;text-align:center">Add to Cart &middot; $3.49</div>
+              </div>
+            </div></div>
+          </div>
+
+          <div class="screen-col">
+            <div class="screen-label">4. Cart</div>
+            <div class="phone"><div class="phone-inner">
+              <div style="padding:16px 16px 8px;font:19px 'Patrick Hand',cursive;font-weight:600;flex:none">Your Cart</div>
+              <div style="margin:0 16px 10px;border:2px solid #1a1a1a;border-radius:12px;flex:none">
+                <div style="padding:8px 12px;font:12px 'Patrick Hand',cursive;color:#666;border-bottom:2px dashed #1a1a1a">GreenBasket Market</div>
+                <div style="display:flex;gap:10px;align-items:center;padding:8px 12px">
+                  <div class="stripe" style="width:40px;height:40px;border-radius:6px;flex:none">img</div>
+                  <div style="flex:1"><div style="font:13px 'Patrick Hand',cursive">Bananas</div><div style="font:11px 'Patrick Hand',cursive;color:#666">$0.59/lb</div></div>
+                  <div style="display:flex;align-items:center;gap:5px;border:2px solid #1a1a1a;border-radius:16px;padding:2px 7px;font-size:11px"><span>-</span><span>1</span><span>+</span></div>
+                </div>
+                <div style="display:flex;gap:10px;align-items:center;padding:8px 12px;border-top:2px dashed #1a1a1a">
+                  <div class="stripe" style="width:40px;height:40px;border-radius:6px;flex:none">img</div>
+                  <div style="flex:1"><div style="font:13px 'Patrick Hand',cursive">Red Apples</div><div style="font:11px 'Patrick Hand',cursive;color:#666">$3.49/pk</div></div>
+                  <div style="display:flex;align-items:center;gap:5px;border:2px solid #1a1a1a;border-radius:16px;padding:2px 7px;font-size:11px"><span>-</span><span>2</span><span>+</span></div>
+                </div>
+              </div>
+              <div style="margin:0 16px 10px;border-radius:10px;padding:8px 12px;color:#fff;background:#1a1a1a;font:13px 'Patrick Hand',cursive;flex:none">enter promo code</div>
+              <div style="flex:1"></div>
+              <div style="padding:14px 16px;flex:none;border-top:2px solid #1a1a1a">
+                <div style="display:flex;justify-content:space-between;font:13px 'Patrick Hand',cursive;color:#666"><span>Subtotal</span><span>$7.66</span></div>
+                <div style="display:flex;justify-content:space-between;font:13px 'Patrick Hand',cursive;color:#666;margin-bottom:6px"><span>Delivery fee</span><span>$2.99</span></div>
+                <div style="display:flex;justify-content:space-between;font:16px 'Patrick Hand',cursive;font-weight:600;margin-bottom:10px"><span>Total</span><span>$10.65</span></div>
+                <div class="btn-solid" style="padding:13px;text-align:center;border-radius:24px">Proceed to Checkout</div>
+              </div>
+            </div></div>
+          </div>
+
+          <div class="screen-col">
+            <div class="screen-label">5. Checkout</div>
+            <div class="phone"><div class="phone-inner">
+              <div style="padding:16px 16px 6px;font:19px 'Patrick Hand',cursive;font-weight:600;flex:none">Checkout</div>
+              <div style="padding:0 16px;display:flex;flex-direction:column;gap:10px;flex:none">
+                <div style="border:2px solid #1a1a1a;border-radius:14px;padding:10px;display:flex;gap:10px;align-items:center">
+                  <div class="stripe" style="width:44px;height:44px;border-radius:10px;flex:none">pin</div>
+                  <div style="flex:1"><div style="font:13px 'Patrick Hand',cursive;font-weight:600">124 Maple St.</div><div style="font:11px 'Patrick Hand',cursive;color:#666">apt 4B</div></div>
+                  <a href="#" class="tag-green" style="font-size:12px">edit</a>
+                </div>
+                <div style="display:flex;gap:8px">
+                  <div class="pill" style="flex:1;padding:9px;background:#3a8f52;color:#fff;border-radius:24px">ASAP</div>
+                  <div class="pill" style="flex:1;padding:9px;border-radius:24px">Scheduled</div>
+                </div>
+                <div style="display:flex;flex-direction:column;gap:6px">
+                  <div style="border:2px solid #1a1a1a;border-radius:12px;padding:9px 12px;display:flex;justify-content:space-between;font:13px 'Patrick Hand',cursive;background:#1a1a1a;color:#fff"><span>&#128179; Card &bull;&bull;&bull;&bull; 4821</span><span>&#10003;</span></div>
+                  <div style="border:2px solid #1a1a1a;border-radius:12px;padding:9px 12px;display:flex;justify-content:space-between;font:13px 'Patrick Hand',cursive"><span>&#128176; Wallet</span></div>
+                  <div style="border:2px solid #1a1a1a;border-radius:12px;padding:9px 12px;display:flex;justify-content:space-between;font:13px 'Patrick Hand',cursive"><span>&#128181; Cash on Delivery</span></div>
+                </div>
+                <div style="border:2px solid #1a1a1a;border-radius:12px;padding:10px 12px;display:flex;justify-content:space-between;font:13px 'Patrick Hand',cursive"><span>Order summary (3 items)</span><span>&#9660;</span></div>
+                <div class="stripe" style="height:40px;border-radius:10px;color:#999">special instructions</div>
+              </div>
+              <div style="flex:1"></div>
+              <div style="padding:14px 16px;flex:none;border-top:2px solid #1a1a1a">
+                <div class="btn-solid" style="padding:13px;border-radius:24px;display:flex;justify-content:space-between;padding-left:16px;padding-right:16px"><span>Place Order</span><span>$10.65</span></div>
+              </div>
+            </div></div>
+          </div>
+
+          <div class="screen-col">
+            <div class="screen-label">6. Order Tracking</div>
+            <div class="phone"><div class="phone-inner">
+              <div class="stripe" style="height:190px;flex:none;border-radius:0 0 20px 20px">map &middot; rider location + route</div>
+              <div style="margin:12px 16px;border:2px solid #1a1a1a;border-radius:14px;padding:12px;flex:none">
+                <div style="font:14px 'Patrick Hand',cursive;font-weight:600;margin-bottom:8px" class="tag-green">Arriving in ~18 min</div>
+                <div style="display:flex;gap:4px">
+                  <div style="flex:1;height:6px;background:#3a8f52;border-radius:3px"></div>
+                  <div style="flex:1;height:6px;background:#3a8f52;border-radius:3px"></div>
+                  <div style="flex:1;height:6px;background:#3a8f52;border-radius:3px"></div>
+                  <div style="flex:1;height:6px;background:#ddd;border-radius:3px"></div>
+                  <div style="flex:1;height:6px;background:#ddd;border-radius:3px"></div>
+                </div>
+                <div style="display:flex;justify-content:space-between;font:9px 'Patrick Hand',cursive;color:#666;margin-top:4px"><span>Confirmed</span><span>Preparing</span><span>Picked Up</span><span>On the way</span><span>Delivered</span></div>
+              </div>
+              <div style="margin:0 16px 10px;border:2px solid #1a1a1a;border-radius:14px;padding:10px;display:flex;gap:10px;align-items:center;flex:none">
+                <div class="stripe" style="width:42px;height:42px;border-radius:50%;flex:none">photo</div>
+                <div style="flex:1"><div style="font:13px 'Patrick Hand',cursive;font-weight:600">Miguel R.</div><div style="font:11px 'Patrick Hand',cursive;color:#666">&#9733; 4.9 rider</div></div>
+                <div style="width:32px;height:32px;background:#3a8f52;border-radius:50%;display:flex;align-items:center;justify-content:center;color:#fff;flex:none">&#128222;</div>
+              </div>
+              <div style="margin:0 16px;border:2px solid #1a1a1a;border-radius:12px;padding:9px 12px;display:flex;justify-content:space-between;font:12px 'Patrick Hand',cursive;flex:none"><span>Order details (3 items)</span><span>&#9660;</span></div>
+              <div style="flex:1"></div>
+            </div></div>
+          </div>
+
+        </div>
+      </div>
+    </div>
+
+  </div>
+  <p class="dv-next">Try next: &ldquo;combine store cards from <a href="#1a">1a</a> with the grid products from <a href="#1b">1b</a>&rdquo; &middot; &ldquo;add a favorites/reorder screen&rdquo; &middot; &ldquo;show empty-cart and search-results states&rdquo;</p>
+</section>
+
+</x-dc>
+</body>
+</html>
